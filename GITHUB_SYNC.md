@@ -126,3 +126,8 @@ Locally: `./gradlew assembleDebug`, and `./gradlew testDebugUnitTest` for the un
 ## Licence
 
 GPL-3.0-or-later, the same as FitoTrack. See `LICENSE.txt`.
+
+## Steps and background sync
+
+- Step samples sync as one file per UTC month, `fitness/steps/YYYY-MM.json`. Devices merge per window and keep the larger count. Steps are never deleted by a sync.
+- Besides the sync after each recording, a periodic job (every ~6 h, network required) and a sync at app launch run while a repo is connected, so a workout whose upload failed is retried.

@@ -42,6 +42,11 @@ interface DeviceSide {
     fun settings(): String
 
     fun applySettings(text: String)
+
+    /** Step samples by window start: steps and active minutes. */
+    fun stepSamples(): Map<Long, Pair<Int, Int>> = emptyMap()
+
+    fun applyStepSamples(samples: Map<Long, Pair<Int, Int>>) {}
 }
 
 /** What the last sync left behind, so that the next one can tell a deletion from something new. */
@@ -63,6 +68,7 @@ class SyncOptions(
     /** Delete a workout here when its file was deleted from the remote. Otherwise the workout stays here and is not uploaded again. */
     val deleteHereWhenRemoteDeleted: Boolean = false,
     val syncSettings: Boolean = true,
+    val syncSteps: Boolean = true,
 )
 
 enum class SettingsOutcome { OFF, UNCHANGED, SAVED, APPLIED, MERGED }
@@ -225,18 +231,38 @@ class SyncEngine(
             }
         }
 
-        if (changes.isNotEmpty()) remote.commit(snapshot.revision, changes, commitMessage(uploaded, removedFromRemote, settingsOutcome))
+        if (options.syncSteps) syncSteps(snapshot, changes)
+
+        if (changes.isNotEmpty()) remote.commit(snapshot.revision, changes, commitMessage(uploaded, removedFromRemote, settingsOutcome, changes.keys.any { StepMonths.monthOfPath(folder, it) != null }))
         baseStore.save(SyncBase(kept, mergedSettings))
         return Outcome(uploaded, removedFromRemote, removedHere, settingsOutcome)
     }
 
+    private fun syncSteps(snapshot: RemoteSnapshot, changes: MutableMap<String, ByteArray?>) {
+        val local = device.stepSamples()
+        val localByMonth = local.entries.groupBy({ StepMonths.monthOf(it.key) }, { it.key to it.value })
+            .mapValues { (_, v) -> v.toMap() }
+        val remoteMonths = snapshot.files.keys.mapNotNull { path -> StepMonths.monthOfPath(folder, path)?.let { it to path } }.toMap()
+        val toDevice = linkedMapOf<Long, Pair<Int, Int>>()
+        for (month in localByMonth.keys + remoteMonths.keys) {
+            val mine = localByMonth[month] ?: emptyMap()
+            val path = remoteMonths[month]
+            val theirs = path?.let { StepMonths.parse(String(remote.read(snapshot.files.getValue(it)))) } ?: emptyMap()
+            val merged = StepMonths.merge(mine, theirs)
+            if (merged != theirs) changes[StepMonths.path(folder, month)] = StepMonths.format(merged).toByteArray()
+            if (merged != mine) toDevice.putAll(merged)
+        }
+        if (toDevice.isNotEmpty()) device.applyStepSamples(toDevice)
+    }
+
     private fun isWorkoutFile(path: String) = path.startsWith("$folder/") && path.endsWith(".gpx") && path.count { it == '/' } == 1
 
-    private fun commitMessage(uploaded: Int, removed: Int, settings: SettingsOutcome): String {
+    private fun commitMessage(uploaded: Int, removed: Int, settings: SettingsOutcome, steps: Boolean): String {
         val parts = mutableListOf<String>()
         if (uploaded > 0) parts += "add $uploaded workout" + if (uploaded == 1) "" else "s"
         if (removed > 0) parts += "remove $removed workout" + if (removed == 1) "" else "s"
         if (settings == SettingsOutcome.SAVED || settings == SettingsOutcome.MERGED) parts += "update settings"
+        if (steps) parts += "update steps"
         return "Sync: " + parts.joinToString(", ")
     }
 

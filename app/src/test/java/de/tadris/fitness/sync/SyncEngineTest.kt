@@ -235,4 +235,29 @@ class SyncEngineTest {
         assertEquals(SettingsOutcome.OFF, report.settings)
         assertTrue("fitness/settings.json" !in remote.files)
     }
+
+    @Test
+    fun stepsFromTwoDevicesMergeIntoMonthFiles() {
+        val jan = 1_735_689_600_000L // 2025-01-01T00:00Z
+        val feb = 1_738_368_000_000L // 2025-02-01T00:00Z
+        val a = Device().apply { device.steps[jan] = 100 to 2; device.steps[feb] = 50 to 1 }
+        val b = Device().apply { device.steps[jan] = 120 to 1; device.steps[jan + 60_000] = 10 to 0 }
+
+        a.sync()
+        b.sync()
+        a.sync()
+
+        assertEquals(setOf("fitness/steps/2025-01.json", "fitness/steps/2025-02.json"), remote.files.keys.filter { "/steps/" in it }.toSet())
+        assertEquals(mapOf(jan to (120 to 2), jan + 60_000 to (10 to 0), feb to (50 to 1)), a.device.steps.toMap())
+        assertEquals(a.device.steps, b.device.steps)
+    }
+
+    @Test
+    fun unchangedStepsDoNotCommit() {
+        val a = Device().apply { device.steps[1_735_689_600_000L] = 5 to 0 }
+        a.sync()
+        val commits = remote.messages.size
+        a.sync()
+        assertEquals(commits, remote.messages.size)
+    }
 }
