@@ -71,11 +71,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.tadris.fitness.R
+import de.tadris.fitness.sync.git.GitHost
 import de.tadris.fitness.ui.settings.ClickableSettingsItem
 import de.tadris.fitness.ui.settings.SettingsCategory
 import de.tadris.fitness.ui.settings.SwitchSettingsItem
 
 private val GitHubBlack = Color(0xFF24292F)
+
+private fun hostIcon(host: GitHost) = if (host == GitHost.GITLAB) R.drawable.ic_gitlab else R.drawable.ic_codeberg
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -115,6 +118,16 @@ fun GitHubSyncScreen(onBack: () -> Unit) {
                     )
                 }
             }
+            if (state.gitHost != null) {
+                item { SettingsCategory(stringResource(R.string.githubSyncAccount)) }
+                item {
+                    ClickableSettingsItem(
+                        title = stringResource(R.string.githubSyncSignedInAs, "${state.gitLogin.orEmpty()} (${state.gitHost!!.title})"),
+                        supporting = stringResource(R.string.githubSyncSignOut),
+                        onClick = vm::signOutGit,
+                    )
+                }
+            }
             when {
                 state.repo != null -> {
                     item { SettingsCategory(stringResource(R.string.githubSyncRepo)) }
@@ -123,6 +136,10 @@ fun GitHubSyncScreen(onBack: () -> Unit) {
                 state.signedIn -> {
                     item { SettingsCategory(stringResource(R.string.githubSyncRepo)) }
                     repoChooser(state, vm, context)
+                }
+                state.gitHost != null -> {
+                    item { SettingsCategory(stringResource(R.string.githubSyncRepo)) }
+                    gitRepoChooser(state, vm)
                 }
                 else -> item { SignIn(state, vm, context) }
             }
@@ -171,6 +188,26 @@ private fun SignIn(state: GitHubSyncUiState, vm: GitHubSyncViewModel, context: C
                 Spacer(Modifier.width(10.dp))
                 Text(stringResource(R.string.githubSyncSignIn), fontWeight = FontWeight.SemiBold)
             }
+            for (host in GitHost.entries) {
+                Button(
+                    onClick = { vm.signInGit(host) { openUrl(context, it) } },
+                    shape = RoundedCornerShape(6.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = GitHubBlack, contentColor = Color.White),
+                    modifier = Modifier.padding(top = 8.dp),
+                ) {
+                    Icon(painterResource(hostIcon(host)), contentDescription = null, modifier = Modifier.size(20.dp))
+                    Spacer(Modifier.width(10.dp))
+                    Text(
+                        stringResource(if (host == GitHost.GITLAB) R.string.githubSyncSignInGitLab else R.string.githubSyncSignInCodeberg),
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
+            }
+            Text(
+                stringResource(R.string.githubSyncGitScopeNote),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(top = 8.dp),
+            )
         } else {
             Text(stringResource(R.string.githubSyncEnterCode), style = MaterialTheme.typography.bodyMedium)
             Text(code.userCode, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(vertical = 8.dp))
@@ -287,7 +324,7 @@ private fun LazyListScope.repoChooser(
     item {
         ClickableSettingsItem(
             title = stringResource(R.string.githubSyncNewRepo),
-            supporting = stringResource(R.string.githubSyncNewRepoSummary),
+            supporting = stringResource(R.string.githubSyncNewRepoSummaryShared),
             enabled = !state.busy,
             onClick = { vm.createRepo { openUrl(context, GitHubConfig.INSTALL_URL) } },
         )
@@ -304,6 +341,36 @@ private fun LazyListScope.repoChooser(
             title = stringResource(R.string.githubSyncRefresh),
             enabled = !state.busy,
             onClick = vm::loadRepos,
+        )
+    }
+}
+
+private fun LazyListScope.gitRepoChooser(state: GitHubSyncUiState, vm: GitHubSyncViewModel) {
+    if (state.loadingRepos) {
+        item {
+            Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
+                Spacer(Modifier.width(16.dp))
+                Text(stringResource(R.string.githubSyncLoadingRepos))
+            }
+        }
+    }
+    items(state.gitRepos.orEmpty()) { repo ->
+        ClickableSettingsItem(title = repo.full, onClick = { vm.chooseGitRepo(repo) })
+    }
+    item {
+        ClickableSettingsItem(
+            title = stringResource(R.string.githubSyncNewRepo),
+            supporting = stringResource(R.string.githubSyncNewRepoSummaryShared),
+            enabled = !state.busy,
+            onClick = vm::createGitRepo,
+        )
+    }
+    item {
+        ClickableSettingsItem(
+            title = stringResource(R.string.githubSyncRefresh),
+            enabled = !state.busy,
+            onClick = vm::loadGitRepos,
         )
     }
 }

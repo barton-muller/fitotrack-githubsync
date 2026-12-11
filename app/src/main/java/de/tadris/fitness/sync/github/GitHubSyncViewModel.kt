@@ -27,6 +27,10 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import de.tadris.fitness.R
 import de.tadris.fitness.sync.SettingsOutcome
+import de.tadris.fitness.sync.git.GitHost
+import de.tadris.fitness.sync.git.GitSignInResult
+import de.tadris.fitness.sync.git.HostRepo
+import de.tadris.fitness.sync.git.Pkce
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -51,6 +55,11 @@ data class GitHubSyncUiState(
     /** Repos the GitHub App can reach; null until they have been loaded. */
     val repos: List<RepoChoice>? = null,
     val loadingRepos: Boolean = false,
+    /** The GitLab or Codeberg account that is signed in, null when none is. */
+    val gitHost: GitHost? = null,
+    val gitLogin: String? = null,
+    /** Repos of that account; null until they have been loaded. */
+    val gitRepos: List<HostRepo>? = null,
     /** Set while the person has to enter the code on GitHub. */
     val deviceCode: DeviceCode? = null,
     val pollStatus: String = "",
@@ -70,6 +79,8 @@ class GitHubSyncViewModel(application: Application) : AndroidViewModel(applicati
         GitHubSyncUiState(
             signedIn = sync.auth.signedIn(),
             login = sync.auth.login(),
+            gitHost = sync.gitAccount.host.takeIf { sync.gitAccount.signedIn() },
+            gitLogin = sync.gitAccount.login,
             repo = sync.target,
             isGit = sync.gitUrl != null,
             message = sync.lastSyncMessage.orEmpty(),
@@ -84,6 +95,76 @@ class GitHubSyncViewModel(application: Application) : AndroidViewModel(applicati
 
     init {
         if (_uiState.value.signedIn && _uiState.value.repo == null) loadRepos()
+        else if (_uiState.value.gitHost != null && _uiState.value.repo == null) loadGitRepos()
+        val seen = GitSignInResult.latest.value.id
+        viewModelScope.launch {
+            GitSignInResult.latest.collect { r ->
+                if (r.id == seen) return@collect
+                if (r.error != null) {
+                    _uiState.update { it.copy(message = r.error, busy = false) }
+                } else {
+                    _uiState.update { it.copy(gitHost = sync.gitAccount.host, gitLogin = sync.gitAccount.login, message = "") }
+                    loadGitRepos()
+                }
+            }
+        }
+    }
+
+    /** Opens GitLab or Codeberg in [openBrowser]. The answer arrives at GitOAuthActivity, which tells this screen. */
+    fun signInGit(host: GitHost, openBrowser: (String) -> Unit) {
+        val verifier = Pkce.verifier()
+        val state = Pkce.state()
+        sync.gitAccount.startPending(host, state, verifier)
+        _uiState.update { it.copy(message = "") }
+        openBrowser(Pkce.authorizeUrl(host, state, verifier))
+    }
+
+    fun signOutGit() {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { sync.signOutGit() }
+            _uiState.update {
+                it.copy(gitHost = null, gitLogin = null, gitRepos = null, repo = sync.target, isGit = sync.gitUrl != null, message = "")
+            }
+        }
+    }
+
+    fun loadGitRepos() {
+        viewModelScope.launch {
+            _uiState.update { it.copy(busy = true, loadingRepos = true, gitRepos = null, message = "") }
+            try {
+                val repos = withContext(Dispatchers.IO) { sync.gitAccount.repos() }
+                _uiState.update { it.copy(gitRepos = repos, message = if (repos.isEmpty()) getString(R.string.githubSyncNoRepos) else "") }
+            } catch (e: Exception) {
+                fail(e)
+            } finally {
+                _uiState.update { it.copy(busy = false, loadingRepos = false) }
+            }
+        }
+    }
+
+    fun chooseGitRepo(repo: HostRepo) {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { sync.useGitAccount(repo) }
+            _uiState.update { it.copy(repo = repo.url, isGit = true, message = "") }
+        }
+    }
+
+    /** Uses the account's app-data repo when it has one, otherwise creates it (private). */
+    fun createGitRepo() {
+        viewModelScope.launch {
+            _uiState.update { it.copy(busy = true, message = getString(R.string.githubSyncCreating)) }
+            try {
+                val repo = withContext(Dispatchers.IO) {
+                    sync.gitAccount.repos().firstOrNull { it.full.substringAfterLast('/') == GitHubConfig.NEW_REPO_NAME }
+                        ?: sync.gitAccount.createRepo(GitHubConfig.NEW_REPO_NAME, getString(R.string.githubSyncRepoDescription))
+                }
+                chooseGitRepo(repo)
+            } catch (e: Exception) {
+                fail(e)
+            } finally {
+                _uiState.update { it.copy(busy = false) }
+            }
+        }
     }
 
     /**
@@ -165,7 +246,7 @@ class GitHubSyncViewModel(application: Application) : AndroidViewModel(applicati
             viewModelScope.launch {
                 withContext(Dispatchers.IO) { sync.disconnectGit() }
                 _uiState.update { it.copy(repo = null, isGit = false, message = "") }
-                if (_uiState.value.signedIn) loadRepos()
+                if (_uiState.value.signedIn) loadRepos() else if (_uiState.value.gitHost != null) loadGitRepos()
             }
         } else {
             _uiState.update { it.copy(repo = null) }
@@ -204,8 +285,9 @@ class GitHubSyncViewModel(application: Application) : AndroidViewModel(applicati
         viewModelScope.launch {
             _uiState.update { it.copy(busy = true, message = getString(R.string.githubSyncCreating)) }
             try {
-                val made = withContext(Dispatchers.IO) { createFreeRepo() }
-                val reachable = withContext(Dispatchers.IO) { sync.api().repos() }.any { it.full == made.full }
+                val have = withContext(Dispatchers.IO) { sync.api().repos() }.firstOrNull { it.full.substringAfterLast('/') == GitHubConfig.NEW_REPO_NAME }
+                val made = have ?: withContext(Dispatchers.IO) { createNamedRepo() }
+                val reachable = have != null || withContext(Dispatchers.IO) { sync.api().repos() }.any { it.full == made.full }
                 if (reachable) {
                     chooseRepo(made)
                 } else {
@@ -220,17 +302,10 @@ class GitHubSyncViewModel(application: Application) : AndroidViewModel(applicati
         }
     }
 
-    private fun createFreeRepo(): RepoChoice {
-        val api = sync.api()
-        for (n in 1..MAX_NAME_ATTEMPTS) {
-            val name = if (n == 1) GitHubConfig.NEW_REPO_NAME else "${GitHubConfig.NEW_REPO_NAME}-$n"
-            try {
-                return api.createRepo(name, getString(R.string.githubSyncRepoDescription))
-            } catch (e: GitHubHttpException) {
-                if (e.code != HTTP_UNPROCESSABLE) throw e
-            }
-        }
-        throw IOException(getString(R.string.githubSyncNoFreeName))
+    private fun createNamedRepo(): RepoChoice = try {
+        sync.api().createRepo(GitHubConfig.NEW_REPO_NAME, getString(R.string.githubSyncRepoDescription))
+    } catch (e: GitHubHttpException) {
+        if (e.code == HTTP_UNPROCESSABLE) throw IOException(getString(R.string.githubSyncNameTaken, GitHubConfig.NEW_REPO_NAME), e) else throw e
     }
 
     fun syncNow() {
@@ -301,7 +376,6 @@ class GitHubSyncViewModel(application: Application) : AndroidViewModel(applicati
     private fun getString(id: Int, vararg args: Any) = getApplication<Application>().getString(id, *args)
 
     private companion object {
-        const val MAX_NAME_ATTEMPTS = 5
         const val HTTP_UNPROCESSABLE = 422
     }
 }
