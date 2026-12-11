@@ -21,6 +21,7 @@ package de.tadris.fitness.sync.github
 
 import android.content.Context
 import de.tadris.fitness.Instance
+import de.tadris.fitness.data.StepSample
 import de.tadris.fitness.data.autoexport.source.WorkoutGpxExportSource
 import de.tadris.fitness.sync.DeviceSide
 import de.tadris.fitness.sync.WorkoutFile
@@ -64,4 +65,11 @@ class AndroidDeviceSide(context: Context) : DeviceSide {
     override fun settings(): String = PreferencesSnapshot.take(preferences)
 
     override fun applySettings(text: String) = PreferencesSnapshot.apply(preferences, text)
+
+    override fun stepSamples(): Map<Long, Pair<Int, Int>> =
+        db.stepDao().getStepsInRange(0, Long.MAX_VALUE).associate { it.windowStart to (it.steps to it.activeMinutes) }
+
+    override fun applyStepSamples(samples: Map<Long, Pair<Int, Int>>) {
+        db.stepDao().insertStepSamples(samples.map { (window, v) -> StepSample(window, v.first, v.second) })
+    }
 }

@@ -144,6 +144,7 @@ class GitHubSync(context: Context) {
             it.type = GitHubConfig.TARGET_TYPE
             it.data = data.toString()
         })
+        GitSyncWorker.plan(context)
     }
 
     fun signOut() {
@@ -186,6 +187,7 @@ class GitHubSync(context: Context) {
     }
 
     private fun removeExportTargets() {
+        GitSyncWorker.cancel(context)
         val dao = Instance.getInstance(context).db.exportTargetDao()
         dao.findAllFor(ExportSource.EXPORT_SOURCE_WORKOUT_GPX)
             .filter { it.type == GitHubConfig.TARGET_TYPE }

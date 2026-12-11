@@ -77,6 +77,7 @@ class MainActivity : AppCompatActivity() {
         initializer.start()
 
         val isNewLaunch = savedInstanceState == null
+        if (isNewLaunch) de.tadris.fitness.sync.github.GitSyncWorker.plan(applicationContext, now = true)
 
         setContent {
             FitoTrackTheme {
