@@ -70,6 +70,7 @@ class MemoryBase : BaseStore {
 class FakeDevice : DeviceSide {
     val workouts = sortedSetOf<Long>()
     val values = TreeMap<String, Int>()
+    val steps = TreeMap<Long, Pair<Int, Int>>()
 
     fun gpx(start: Long) = "gpx:$start".toByteArray()
 
@@ -96,5 +97,10 @@ class FakeDevice : DeviceSide {
     override fun applySettings(text: String) {
         val json = JSONObject(text)
         for (k in json.keys()) values[k] = json.getJSONObject(k).getInt("v")
+    }
+
+    override fun stepSamples(): Map<Long, Pair<Int, Int>> = steps.toMap()
+    override fun applyStepSamples(samples: Map<Long, Pair<Int, Int>>) {
+        steps.putAll(samples)
     }
 }
