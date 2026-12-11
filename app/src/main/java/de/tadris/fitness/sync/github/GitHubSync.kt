@@ -28,7 +28,10 @@ import de.tadris.fitness.sync.SyncBase
 import de.tadris.fitness.sync.SyncEngine
 import de.tadris.fitness.sync.SyncOptions
 import de.tadris.fitness.sync.SyncReport
+import de.tadris.fitness.sync.git.GitAccount
 import de.tadris.fitness.sync.git.GitRemote
+import de.tadris.fitness.sync.git.HostRepo
+import java.io.IOException
 import org.json.JSONObject
 import java.io.File
 import java.security.MessageDigest
@@ -40,6 +43,7 @@ class GitHubSync(context: Context) {
     private val prefs = this.context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     private val baseStore = PreferencesBaseStore(prefs, KEY_BASE)
     val auth = GitHubAuth(this.context)
+    val gitAccount = GitAccount(this.context)
 
     var repo: String?
         get() = prefs.getString(KEY_REPO, null)
@@ -74,6 +78,9 @@ class GitHubSync(context: Context) {
 
     private val gitBranch: String get() = prefs.getString(KEY_GIT_BRANCH, "main") ?: "main"
 
+    /** True when [gitUrl] is reached with the GitLab or Codeberg sign-in instead of a pasted token. */
+    val gitViaAccount: Boolean get() = prefs.getBoolean(KEY_GIT_VIA_ACCOUNT, false)
+
     /** What the sync works with: the git address if there is one, otherwise the chosen GitHub repo. */
     val target: String? get() = gitUrl ?: repo
 
@@ -88,12 +95,21 @@ class GitHubSync(context: Context) {
         baseStore.clear()
     }
 
+    /** Uses a repo of the GitLab or Codeberg account. The token is renewed behind the scenes, so none is stored here. */
+    fun useGitAccount(repo: HostRepo) {
+        val name = repo.branch.ifEmpty { "main" }
+        prefs.edit().remove(KEY_GIT_TOKEN).putString(KEY_GIT_BRANCH, name).putBoolean(KEY_GIT_VIA_ACCOUNT, true).apply()
+        gitUrl = repo.url
+        installExportTarget(JSONObject().put("repo", repo.url).put("branch", name))
+        baseStore.clear()
+    }
+
     /** Checks that the repo at [url] can be reached with [token]. Returns how many files the branch has. */
     fun checkGit(url: String, branch: String, token: String): Int = gitRemote(url, branch, token).fetch().files.size
 
     /** Syncs with the git repo at [url] instead of a GitHub repo. The token is kept encrypted. */
     fun useGit(url: String, branch: String, token: String) {
-        prefs.edit().putString(KEY_GIT_TOKEN, TokenVault.encrypt(token)).putString(KEY_GIT_BRANCH, branch).apply()
+        prefs.edit().putString(KEY_GIT_TOKEN, TokenVault.encrypt(token)).putString(KEY_GIT_BRANCH, branch).putBoolean(KEY_GIT_VIA_ACCOUNT, false).apply()
         gitUrl = url
         installExportTarget(JSONObject().put("repo", url).put("branch", branch))
         baseStore.clear()
@@ -101,9 +117,19 @@ class GitHubSync(context: Context) {
 
     fun disconnectGit() {
         removeExportTargets()
-        prefs.edit().remove(KEY_GIT_URL).remove(KEY_GIT_TOKEN).apply()
+        prefs.edit().remove(KEY_GIT_URL).remove(KEY_GIT_TOKEN).remove(KEY_GIT_VIA_ACCOUNT).apply()
         baseStore.clear()
     }
+
+    /** Signs out of GitLab or Codeberg, and stops syncing with a repo that was reached through that sign-in. */
+    fun signOutGit() {
+        gitAccount.signOut()
+        if (gitViaAccount) disconnectGit()
+    }
+
+    private fun gitToken(): String? =
+        if (gitViaAccount) gitAccount.token() ?: throw IOException("Signed out. Sign in again in the sync settings.")
+        else prefs.getString(KEY_GIT_TOKEN, null)?.let { TokenVault.decrypt(it) }
 
     private fun gitRemote(url: String, branch: String, token: String?) =
         GitRemote(url, branch, token, File(context.filesDir, "git-sync/${sha256(url + "\n" + branch)}"))
@@ -148,7 +174,7 @@ class GitHubSync(context: Context) {
         migrateLegacyState()
         SyncEngine(
             remote = if (git != null) {
-                gitRemote(git, gitBranch, prefs.getString(KEY_GIT_TOKEN, null)?.let { TokenVault.decrypt(it) })
+                gitRemote(git, gitBranch, gitToken())
             } else {
                 GitHubRemote(api(), repo!!, branch)
             },
@@ -174,6 +200,7 @@ class GitHubSync(context: Context) {
         const val KEY_GIT_URL = "gitUrl"
         const val KEY_GIT_BRANCH = "gitBranch"
         const val KEY_GIT_TOKEN = "gitToken"
+        const val KEY_GIT_VIA_ACCOUNT = "gitViaAccount"
         const val LEGACY_FILES = "files"
         const val KEY_LAST_MESSAGE = "lastMessage"
         const val KEY_DELETE_FROM_REPO = "deleteRemote"
