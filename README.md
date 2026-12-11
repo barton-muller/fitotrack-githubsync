@@ -7,7 +7,7 @@
 > - **Personal measurements and settings** (weight, step length, app preferences) are kept in `fitness/settings.json`.
 > - Your data stays in a repo you own. There is no server of mine in between and nothing is shared with anyone else.
 >
-> The idea comes from [pages-storage](https://github.com/barton-muller/pages-storage): remote storage for apps without a backend, where each person connects a repo they own, on GitHub, GitLab, Codeberg and other hosts, and the app reads and writes files in it. pages-storage does that for web pages. This fork applies the same model natively on Android, with the same merge rules. It does not use pages-storage's code: it signs in with GitHub's device flow (no relay), and talks to every other host with git itself, which a web page cannot do.
+> The idea comes from [git-as-backend](https://github.com/barton-muller/git-as-backend): remote storage for apps without a backend, where each person connects a repo they own, on GitHub, GitLab, Codeberg and other hosts, and the app reads and writes files in it. git-as-backend does that for web pages. This fork applies the same model natively on Android, with the same merge rules. It does not use git-as-backend's code: it signs in with GitHub's device flow (no relay), and talks to every other host with git itself, which a web page cannot do.
 >
 > Everything else is FitoTrack as it is upstream. The fork is rebased onto upstream every day, and an APK is built on each change: see **Releases**. How it works, how to set up your own GitHub App and the limits are in [GITHUB_SYNC.md](GITHUB_SYNC.md). The code is in `app/src/main/java/de/tadris/fitness/sync/` (the merge engine and the git transport) and `sync/github/` (sign-in, the GitHub transport and the screen).
 >
