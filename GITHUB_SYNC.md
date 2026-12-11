@@ -4,11 +4,11 @@ An unofficial patch on top of [FitoTrack](https://codeberg.org/jannis/FitoTrack)
 
 ## Where the idea comes from
 
-[pages-storage](https://github.com/barton-muller/pages-storage) is a small library for static web pages that have no backend. The person signs in with a GitHub App, picks which repos the app may use, and the page reads and writes files in a repo that person owns. No server, no database, no password, and the data stays with its owner.
+[git-as-backend](https://github.com/barton-muller/git-as-backend) is a small library for static web pages that have no backend. The person signs in with a GitHub App, picks which repos the app may use, and the page reads and writes files in a repo that person owns. No server, no database, no password, and the data stays with its owner.
 
 This patch applies the same model to a native Android app:
 
-| | pages-storage (web) | GitHub sync (this patch) |
+| | git-as-backend (web) | GitHub sync (this patch) |
 |---|---|---|
 | Identity | GitHub App, user picks repos | The same |
 | Where the data lives | A repo the person owns | The same |
@@ -17,7 +17,7 @@ This patch applies the same model to a native Android app:
 | Repo list and creation | `repos()` and `createRepo()` | The same API calls, re-implemented in Kotlin |
 | Storage | One file per request, small files | GPX files and one JSON file, read through the git blobs API |
 
-No code is shared: pages-storage is JavaScript for browsers and this is Kotlin for Android. If you want the web counterpart, for example to show your workouts on a page, build it with pages-storage and read the same repo.
+No code is shared: git-as-backend is JavaScript for browsers and this is Kotlin for Android. If you want the web counterpart, for example to show your workouts on a page, build it with git-as-backend and read the same repo.
 
 ## Use it
 
@@ -41,7 +41,7 @@ Give the token only what it needs: write access to that one repo.
 
 The repo may be empty: the branch is created by the first sync. If the connection fails, check the address, that the token has the access above, and that the server is reachable from the phone.
 
-**Why this differs from the web projects.** A web page cannot speak the git protocol to these hosts (they do not allow it through CORS), so [pages-storage](https://github.com/barton-muller/pages-storage) uses each host's REST API there, with one adapter per host kept in step by a shared test suite. An Android app is not bound by CORS and uses git directly, so one transport covers every host.
+**Why this differs from the web projects.** A web page cannot speak the git protocol to these hosts (they do not allow it through CORS), so [git-as-backend](https://github.com/barton-muller/git-as-backend) uses each host's REST API there, with one adapter per host kept in step by a shared test suite. An Android app is not bound by CORS and uses git directly, so one transport covers every host.
 
 After you record a workout, a sync runs on its own. It needs a network connection and is retried later when offline. Otherwise sync runs when you press **Sync now**.
 
@@ -74,7 +74,7 @@ Workouts are matched by start time, so a workout is never imported or uploaded t
 
 **Test connection** on the sync screen checks DNS and HTTPS from the app's point of view, which helps when a VPN, private DNS or a firewall app gets in the way.
 
-The merge does not depend on how the files travel. `RemoteStore` has three calls (fetch a snapshot, read a file, commit conditionally on a revision), and the engine only uses those. The same three calls are the core of the stores in pages-storage. `GitHubRemote` implements them with GitHub's API (used when you sign in with GitHub), `GitRemote` with git over HTTPS through JGit (used for every other host), so another transport can be added without touching the merge rules.
+The merge does not depend on how the files travel. `RemoteStore` has three calls (fetch a snapshot, read a file, commit conditionally on a revision), and the engine only uses those. The same three calls are the core of the stores in git-as-backend. `GitHubRemote` implements them with GitHub's API (used when you sign in with GitHub), `GitRemote` with git over HTTPS through JGit (used for every other host), so another transport can be added without touching the merge rules.
 
 ## Privacy and security
 
