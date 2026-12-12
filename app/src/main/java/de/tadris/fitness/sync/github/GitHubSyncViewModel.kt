@@ -98,6 +98,11 @@ class GitHubSyncViewModel(application: Application) : AndroidViewModel(applicati
         else if (_uiState.value.gitHost != null && _uiState.value.repo == null) loadGitRepos()
         val seen = GitSignInResult.latest.value.id
         viewModelScope.launch {
+            GitSignInResult.working.collect { working ->
+                if (working) _uiState.update { it.copy(busy = true, message = getString(R.string.githubSyncSigningIn)) }
+            }
+        }
+        viewModelScope.launch {
             GitSignInResult.latest.collect { r ->
                 if (r.id == seen) return@collect
                 if (r.error != null) {

@@ -34,7 +34,17 @@ object GitSignInResult {
     private val _latest = MutableStateFlow(Result(0, null))
     val latest: StateFlow<Result> = _latest.asStateFlow()
 
+    private val _working = MutableStateFlow(false)
+
+    /** True from the moment the browser comes back until the tokens are in. */
+    val working: StateFlow<Boolean> = _working.asStateFlow()
+
+    fun started() {
+        _working.value = true
+    }
+
     fun post(error: String?) {
+        _working.value = false
         _latest.value = Result(_latest.value.id + 1, error)
     }
 }
@@ -60,6 +70,7 @@ class GitOAuthActivity : Activity() {
         val state = data?.getQueryParameter("state")
         val error = data?.getQueryParameter("error_description") ?: data?.getQueryParameter("error")
         val account = GitAccount(applicationContext)
+        GitSignInResult.started()
         thread(name = "git-sign-in") {
             val failure = try {
                 account.finish(code, state, error)
