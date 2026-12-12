@@ -40,6 +40,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -86,6 +88,38 @@ fun GitHubSyncScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val vm: GitHubSyncViewModel = viewModel()
     val state by vm.uiState.collectAsStateWithLifecycle()
+    var naming by rememberSaveable { mutableStateOf(false) }
+    var repoName by rememberSaveable { mutableStateOf(GitHubConfig.NEW_REPO_NAME) }
+
+    if (naming) {
+        AlertDialog(
+            onDismissRequest = { naming = false },
+            title = { Text(stringResource(R.string.githubSyncRepoNameTitle)) },
+            text = {
+                Column {
+                    OutlinedTextField(
+                        value = repoName,
+                        onValueChange = { repoName = it },
+                        singleLine = true,
+                        label = { Text(stringResource(R.string.githubSyncRepoNameLabel)) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Text(
+                        stringResource(R.string.githubSyncRepoNameHint),
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.padding(top = 8.dp),
+                    )
+                }
+            },
+            confirmButton = {
+                IconButton(onClick = {
+                    naming = false
+                    if (state.signedIn) vm.createRepo(repoName) { openUrl(context, GitHubConfig.INSTALL_URL) } else vm.createGitRepo(repoName)
+                }) { Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.githubSyncRepoNameCreate)) }
+            },
+            dismissButton = { TextButton(onClick = { naming = false }) { Text(stringResource(R.string.githubSyncCancel)) } },
+        )
+    }
 
     Scaffold(
         topBar = {
@@ -135,11 +169,11 @@ fun GitHubSyncScreen(onBack: () -> Unit) {
                 }
                 state.signedIn -> {
                     item { SettingsCategory(stringResource(R.string.githubSyncRepo)) }
-                    repoChooser(state, vm, context)
+                    repoChooser(state, vm, context) { naming = true }
                 }
                 state.gitHost != null -> {
                     item { SettingsCategory(stringResource(R.string.githubSyncRepo)) }
-                    gitRepoChooser(state, vm)
+                    gitRepoChooser(state, vm) { naming = true }
                 }
                 else -> item { SignIn(state, vm, context) }
             }
@@ -308,6 +342,7 @@ private fun LazyListScope.repoChooser(
     state: GitHubSyncUiState,
     vm: GitHubSyncViewModel,
     context: Context,
+    onNew: () -> Unit,
 ) {
     if (state.loadingRepos) {
         item {
@@ -326,7 +361,7 @@ private fun LazyListScope.repoChooser(
             title = stringResource(R.string.githubSyncNewRepo),
             supporting = stringResource(R.string.githubSyncNewRepoSummaryShared),
             enabled = !state.busy,
-            onClick = { vm.createRepo { openUrl(context, GitHubConfig.INSTALL_URL) } },
+            onClick = onNew,
         )
     }
     item {
@@ -345,7 +380,7 @@ private fun LazyListScope.repoChooser(
     }
 }
 
-private fun LazyListScope.gitRepoChooser(state: GitHubSyncUiState, vm: GitHubSyncViewModel) {
+private fun LazyListScope.gitRepoChooser(state: GitHubSyncUiState, vm: GitHubSyncViewModel, onNew: () -> Unit) {
     if (state.loadingRepos) {
         item {
             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -363,7 +398,7 @@ private fun LazyListScope.gitRepoChooser(state: GitHubSyncUiState, vm: GitHubSyn
             title = stringResource(R.string.githubSyncNewRepo),
             supporting = stringResource(R.string.githubSyncNewRepoSummaryShared),
             enabled = !state.busy,
-            onClick = vm::createGitRepo,
+            onClick = onNew,
         )
     }
     item {
