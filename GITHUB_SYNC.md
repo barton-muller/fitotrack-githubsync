@@ -24,12 +24,12 @@ No code is shared: git-as-backend is JavaScript for browsers and this is Kotlin 
 Settings, Backup, **GitHub sync**.
 
 1. **Sign in with GitHub.** A code is copied and GitHub opens in an in-app tab. Paste the code and approve. Close the tab to come back.
-2. **Choose a repo.** The list shows the repos the GitHub App is installed on. **New private repo** uses your private `app-data` repo if it exists, otherwise creates it. **Choose repos on GitHub** opens the install page to add more, then **Refresh list**.
+2. **Choose a repo.** The list shows the repos the GitHub App is installed on. **New private repo** asks for a name (`app-data` by default), uses your repo with that name if it exists, otherwise creates it. **Choose repos on GitHub** opens the install page to add more, then **Refresh list**.
 3. **Sync now.** Merges the workouts and settings of the device with the repo, as described below.
 
 ### Sign in with GitLab or Codeberg
 
-The sign-in screen also has **Sign in with GitLab** and **Sign in with Codeberg**. The app opens the host in an in-app tab, you approve, and the host sends you back to the app. It uses OAuth with PKCE as a public client: no client secret exists anywhere, and the access token is renewed on its own and kept encrypted with the Keystore key. Then pick a repo from the list, or tap **New private repo**: it uses your private `app-data` repo if you already have one and creates it otherwise. Any repo works, and `app-data` is only the suggested name for one repo that several apps share, each in its own folder (this app uses `fitness/`).
+The sign-in screen also has **Sign in with GitLab** and **Sign in with Codeberg**. The app opens the host in an in-app tab, you approve, and the host sends you back to the app. It uses OAuth with PKCE as a public client: no client secret exists anywhere, and the access token is renewed on its own and kept encrypted with the Keystore key. Then pick a repo from the list, or tap **New private repo**: it asks for a name (`app-data` by default), uses a repo you already have with that name and creates it otherwise. Any repo works, and `app-data` is only the suggested name for one repo that several apps share, each in its own folder (this app uses `fitness/`).
 
 The way back goes through `https://barton-muller.github.io/`, which forwards the answer to `de.tadris.fitness://oauth` when the sign-in's `state` starts with `fito.`. That address is the redirect registered with each host. To use your own OAuth apps, register one public (not confidential) application per host with that redirect and put its ID in `GitHost` (`sync/git/GitOAuth.kt`).
 
