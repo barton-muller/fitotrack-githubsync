@@ -155,13 +155,15 @@ class GitHubSyncViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     /** Uses the account's app-data repo when it has one, otherwise creates it (private). */
-    fun createGitRepo() {
+    fun createGitRepo(name: String) {
+        val repoName = name.trim()
+        if (!REPO_NAME.matches(repoName)) { _uiState.update { it.copy(message = getString(R.string.githubSyncNameInvalid)) }; return }
         viewModelScope.launch {
             _uiState.update { it.copy(busy = true, message = getString(R.string.githubSyncCreating)) }
             try {
                 val repo = withContext(Dispatchers.IO) {
-                    sync.gitAccount.repos().firstOrNull { it.full.substringAfterLast('/') == GitHubConfig.NEW_REPO_NAME }
-                        ?: sync.gitAccount.createRepo(GitHubConfig.NEW_REPO_NAME, getString(R.string.githubSyncRepoDescription))
+                    sync.gitAccount.repos().firstOrNull { it.full.substringAfterLast('/') == repoName }
+                        ?: sync.gitAccount.createRepo(repoName, getString(R.string.githubSyncRepoDescription))
                 }
                 chooseGitRepo(repo)
             } catch (e: Exception) {
@@ -286,12 +288,14 @@ class GitHubSyncViewModel(application: Application) : AndroidViewModel(applicati
      * Creates a private repo and uses it. When the GitHub App cannot reach the new repo yet,
      * [openInstallPage] sends the person to GitHub to add it.
      */
-    fun createRepo(openInstallPage: () -> Unit) {
+    fun createRepo(name: String, openInstallPage: () -> Unit) {
+        val repoName = name.trim()
+        if (!REPO_NAME.matches(repoName)) { _uiState.update { it.copy(message = getString(R.string.githubSyncNameInvalid)) }; return }
         viewModelScope.launch {
             _uiState.update { it.copy(busy = true, message = getString(R.string.githubSyncCreating)) }
             try {
-                val have = withContext(Dispatchers.IO) { sync.api().repos() }.firstOrNull { it.full.substringAfterLast('/') == GitHubConfig.NEW_REPO_NAME }
-                val made = have ?: withContext(Dispatchers.IO) { createNamedRepo() }
+                val have = withContext(Dispatchers.IO) { sync.api().repos() }.firstOrNull { it.full.substringAfterLast('/') == repoName }
+                val made = have ?: withContext(Dispatchers.IO) { createNamedRepo(repoName) }
                 val reachable = have != null || withContext(Dispatchers.IO) { sync.api().repos() }.any { it.full == made.full }
                 if (reachable) {
                     chooseRepo(made)
@@ -307,10 +311,10 @@ class GitHubSyncViewModel(application: Application) : AndroidViewModel(applicati
         }
     }
 
-    private fun createNamedRepo(): RepoChoice = try {
-        sync.api().createRepo(GitHubConfig.NEW_REPO_NAME, getString(R.string.githubSyncRepoDescription))
+    private fun createNamedRepo(repoName: String): RepoChoice = try {
+        sync.api().createRepo(repoName, getString(R.string.githubSyncRepoDescription))
     } catch (e: GitHubHttpException) {
-        if (e.code == HTTP_UNPROCESSABLE) throw IOException(getString(R.string.githubSyncNameTaken, GitHubConfig.NEW_REPO_NAME), e) else throw e
+        if (e.code == HTTP_UNPROCESSABLE) throw IOException(getString(R.string.githubSyncNameTaken, repoName), e) else throw e
     }
 
     fun syncNow() {
@@ -382,5 +386,6 @@ class GitHubSyncViewModel(application: Application) : AndroidViewModel(applicati
 
     private companion object {
         const val HTTP_UNPROCESSABLE = 422
+        val REPO_NAME = Regex("[A-Za-z0-9._-]{1,100}")
     }
 }

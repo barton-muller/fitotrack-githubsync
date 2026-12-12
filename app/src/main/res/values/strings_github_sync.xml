@@ -74,7 +74,12 @@
     <string name="githubSyncSignInGitLab">Sign in with GitLab</string>
     <string name="githubSyncSignInCodeberg">Sign in with Codeberg</string>
     <string name="githubSyncGitScopeNote">GitLab and Codeberg cannot limit a sign-in to one repo. For a tighter scope, use an access token for a single repo under Advanced.</string>
+    <string name="githubSyncRepoNameTitle">Name of the new private repo</string>
+    <string name="githubSyncRepoNameLabel">Repo name</string>
+    <string name="githubSyncRepoNameHint">A repo you already have with this name is used instead.</string>
+    <string name="githubSyncRepoNameCreate">Create repo</string>
+    <string name="githubSyncNameInvalid">Use letters, numbers, dots, dashes or underscores in the repo name.</string>
     <string name="githubSyncNameTaken">You already have a repo called %1$s, but the app cannot reach it yet. Use \"Choose repos on GitHub\" to add it.</string>
-    <string name="githubSyncNewRepoSummaryShared">Uses your private app-data repo if you have one, otherwise creates it</string>
+    <string name="githubSyncNewRepoSummaryShared">Asks for a name (app-data by default), uses a repo you already have with that name, otherwise creates it</string>
 
 </resources>
