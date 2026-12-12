@@ -39,6 +39,7 @@
     <string name="githubSyncAddReposSummary">Give the app access to an existing repo, then come back and refresh</string>
     <string name="githubSyncRefresh">Refresh list</string>
     <string name="githubSyncNoRepos">The app has no repo yet. Create a new one, or choose repos on GitHub.</string>
+    <string name="githubSyncSigningIn">Signing in…</string>
     <string name="githubSyncCreating">Creating a private repo…</string>
     <string name="githubSyncInstallNew">Created %1$s. Give the app access to it on GitHub, then come back and refresh.</string>
     <string name="githubSyncRunning">Syncing…</string>
