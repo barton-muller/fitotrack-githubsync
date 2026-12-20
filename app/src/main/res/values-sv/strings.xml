@@ -34,7 +34,7 @@
     <string name="no_workouts_recorded_for_this_activity">Inga träningspass för den här aktiviteten</string>
     <string name="unlockPhoneStopWorkout">Vänligen lås upp din telefon för att stoppa inspelningen</string>
     <string name="currentTime">Nuvarande tid</string>
-    <string name="pref_auto_timeout_title">Tidsspann för automatiskt stopp</string>
+    <string name="pref_auto_timeout_title">Tidsintervall för automatiskt stopp</string>
     <string name="pref_energy_unit">Energienhet</string>
     <string name="unitKJoule">Kilojoule</string>
     <string name="unitKcalLong">Kalorier</string>
@@ -54,7 +54,7 @@
     <string name="preferenceDateFormat">Datumformat</string>
     <string name="preferencesCategoryMap">Karta</string>
     <string name="preferencesCategoryAppearance">Utseende</string>
-    <string name="preferencesBackupSummary">Säkerhetskopiera/Återställ data för ditt träningspass</string>
+    <string name="preferencesBackupSummary">Säkerhetskopiera och återställ träningsdata</string>
     <string name="preferencesBackupTitle">Databas</string>
     <string name="preferencesRecordingSummary">Hantera inspelning av träningspasset</string>
     <string name="preferencesRecordingTitle">Inspelning</string>
@@ -62,10 +62,10 @@
     <string name="preferencesUserInterfaceTitle">Användargränssnitt</string>
     <string name="avgSpeedTotalLong">Snitthastighet totalt</string>
     <string name="enterDescription">Ange en beskrivning</string>
-    <string name="hintAddWorkout">Klicka på plus-ikonen för att spela in eller ange ett träningspass.</string>
+    <string name="hintAddWorkout">Tryck på plusikonen för att spela in eller ange ett träningspass</string>
     <string name="currentSpeed">Nuvarande hastighet</string>
     <string name="intervalTraining">Intervallträning</string>
-    <string name="intervalsIncludePauseTitle">Inkludera paustid i intervallträning</string>
+    <string name="intervalsIncludePauseTitle">Räkna med paustiden i intervallträningen</string>
     <string name="enterName">Ange ett namn</string>
     <string name="length_in_minutes">Varaktighet (minuter):</string>
     <string name="interval_name">Namn:</string>
@@ -106,7 +106,7 @@
     <string name="okay">Okej</string>
     <string name="comment">Kommentar</string>
     <string name="enable">Aktivera</string>
-    <string name="noGpsMessage">Vänligen aktivera GPS för att spåra ditt träningspass.</string>
+    <string name="noGpsMessage">Aktivera GPS för att registrera träningspasset.</string>
     <string name="noGpsTitle">GPS avstängd</string>
     <string name="recordWorkout">Spela in träningspass</string>
     <string name="setDuration">Ställ in varaktighet</string>
@@ -181,7 +181,7 @@
     <string name="pref_auto_start_mode_title">Auto-start-läge</string>
     <string name="editWorkoutType">Redigera träningsform</string>
     <string name="customWorkoutTypesTitle">Egna träningsformer</string>
-    <string name="hintManageWorkoutTypes">Tryck på plusset för att lägga till egna träningsformer.</string>
+    <string name="hintManageWorkoutTypes">Tryck på plusikonen för att lägga till egna typer av träningspass</string>
     <string name="deleteWorkoutTypeConfirmation">Vill du verkligen ta bort denna träningsform\?</string>
     <string name="deleteWorkoutType">Ta bort träningsform</string>
     <string name="workoutTypeEditIdErrorUnique">Det finns redan en träningsform som har detta ID</string>
@@ -192,7 +192,7 @@
     <string name="workoutTypeSkateboarding">Skateboardåkning</string>
     <string name="workoutMaxHeight">Högsta höjd</string>
     <string name="workoutMinHeight">Lägsta höjd</string>
-    <string name="prefShowOnLockScreenSummary">Visa info om träningspasset även om enheten är låst.</string>
+    <string name="prefShowOnLockScreenSummary">Visa inspelningsskärmen när enheten är låst</string>
     <string name="pref_map_directory">Katalog för offline-kartor</string>
     <string name="workoutAutoStartAborted">Automatisk start avbruten</string>
     <string name="manageAutoStartModeSummary">Ändra läge för automatisk start av träningspass</string>
@@ -203,7 +203,7 @@
     <string name="prefTrackStyleUsageTitle">Använd automatisk färgsättning av spår</string>
     <string name="launchError">Kunde inte starta appen</string>
     <string name="actionApply">Verkställ</string>
-    <string name="editStartEndHelp">Välj en position på kartan eller på diagrammet. Tryck sen på en av pilarna för att välja en ny start- eller slutpunkt. När du är klar, tryck på spara-ikonen för att verkställa ändringarna.</string>
+    <string name="editStartEndHelp">Välj en position på kartan eller i diagrammet och tryck på en av pilarna för att välja en ny start- eller slutpunkt. Tryck på sparaikonen när du är klar för att tillämpa ändringarna.</string>
     <string name="moveEndOfWorkout">Klipp bort slutet</string>
     <string name="moveStartOfWorkout">Klipp bort starten</string>
     <string name="scanFailed">Skanning misslyckades</string>
@@ -214,7 +214,7 @@
     <string name="alreadyDownloading">En fil håller redan på att laddas ned</string>
     <string name="overwriteMapConfirmation">Ska den existerande kartfilen \\\"%s\\\" skrivas över\?</string>
     <string name="downloadMapsTitle">Ladda ned kartor</string>
-    <string name="heartRateNotAvailable">Puls är för närvarande inte tillgängligt.</string>
+    <string name="heartRateNotAvailable">Puls är för närvarande inte tillgänglig.</string>
     <string name="workoutStopped">Träningspass stoppat</string>
     <string name="importingFiles">Importerar filer</string>
     <string name="recordingPermissionNotGrantedTitle">Behörigheter ej beviljade</string>
@@ -222,7 +222,7 @@
     <string name="cannotFindWorkout">Kan inte hitta träningspasset</string>
     <string name="speedLastMinuteSpoken">Hastighet under den senaste minuten</string>
     <string name="sections">Delsträckor</string>
-    <string name="workoutStatsHelpText">Den här skärmen visar statistik över genomförda träningspass. För att använda den måste du först välja träningstyp genom att trycka på den. Ställ sedan in den på den information och det tidsspann du vill se. \n \nOm du t.ex. väljer \"Vecka\" som tidsspann kommer varje veckas samtliga träningspass slås ihop till en gemensam datapunkt som antingen beräknar medelvärdet eller summan för den veckan.</string>
+    <string name="workoutStatsHelpText">På den här skärmen visas statistik från tidigare träningspass. Välj en typ av träningspass och ange vilken information om tidsperioden du vill se.\n\nOm du till exempel väljer ”Vecka” slås alla träningspass under varje vecka samman till en datapunkt som beräknar veckans genomsnitt eller summa.</string>
     <string name="workoutTypeEditId">ID</string>
     <string name="workoutTypeEditIcon">Symbol</string>
     <string name="preferenceCategoryRenderThemeCategories">Kategorier</string>
@@ -305,7 +305,7 @@
     <string name="pref_auto_start_mode_on_move">Väntar på att du ska börja röra på dig…</string>
     <string name="cut">Klipp bort de första/sista 300 m</string>
     <string name="pref_announcement_mode">Meddelandeläge</string>
-    <string name="exportDataSummary">Detta gör en säkerhetskopia av alla träningspass</string>
+    <string name="exportDataSummary">Skapa en säkerhetskopia av alla träningspass</string>
     <string name="trackingInfoDescription">Information om att spåraren är startad</string>
     <string name="pref_step_length">Steglängd</string>
     <string name="trackingInfo">Spårningsinformation</string>
@@ -315,7 +315,7 @@
     <string name="workoutIntensity">Intensitet</string>
     <string name="workoutAvgHeartRate">Medelpuls</string>
     <string name="workoutFrequency">Frekvens</string>
-    <string name="pref_announcements_content">Meddelandenas innehåll</string>
+    <string name="pref_announcements_content">Meddelandets innehåll</string>
     <string name="pref_announcements_config_summary">Välj tid och avstånd mellan röstmeddelanden</string>
     <string name="pref_voice_announcements_summary">Konfigurera röstmeddelanden som informerar dig under träningspasset</string>
     <string name="voiceAnnouncementsTitle">Röstmeddelanden</string>
@@ -328,7 +328,7 @@
     <string name="workoutCurrentFrequency">Nuvarande frekvens</string>
     <string name="auto">Automatisk</string>
     <string name="aboutAuthor">Skapad av</string>
-    <string name="editDisplayedInformationHint">Fram tills att träningspasset har startat kan du redigera de visade värdena genom att trycka på något av de fyra fälten.</string>
+    <string name="editDisplayedInformationHint">Innan träningspasset börjar kan du redigera de visade värdena genom att trycka på något av de fyra fälten</string>
     <string name="noWorkoutStarted">Inget träningspass har startats</string>
     <string name="recordingStateIdle">Väntar</string>
     <string name="recordingStateRunning">Pågår</string>
@@ -340,13 +340,13 @@
     <string name="avg">Snitt</string>
     <string name="workout_statistics">Träningsstatistik</string>
     <string name="workoutDiscarded">Träningspasset borttaget</string>
-    <string name="preferenceCurrentSpeedAverageTimeSummary">Ersätt nuvarande hastighet med en snittberäkning</string>
+    <string name="preferenceCurrentSpeedAverageTimeSummary">Ersätt aktuell hastighet med ett genomsnitt</string>
     <string name="preferenceCurrentSpeedAverageTimeTitle">Genomsnitts hastighet</string>
     <string name="importBackup">Importera säkerhetskopia</string>
-    <string name="importBackupSummary">Återställ säkerhetskopierad data</string>
+    <string name="importBackupSummary">Återställ en säkerhetskopia</string>
     <string name="pref_auto_start_mode_unknown">Okänt (använd inte detta)</string>
     <string name="unitMilesPlural">Engelska mil</string>
-    <string name="preferenceCurrentSpeedTime">Tidsspann för beräkning av snitt</string>
+    <string name="preferenceCurrentSpeedTime">Tidsintervall för genomsnittshastighet</string>
     <string name="avgSpeedTotalShort">Snitthastighet (totalt)</string>
     <string name="avgSpeedInMotion">Snitthastighet (under förflyttning)</string>
     <string name="trackStyle">Spårstil</string>
@@ -355,7 +355,7 @@
     <string name="workoutAvgIntensityShort">Snittintensitet</string>
     <string name="workoutEdited">Det här träningspasset har redigerats.</string>
     <string name="singleWorkout">Enskilt träningspass</string>
-    <string name="intervalsIncludePauseSummary">Om det är aktivt kommer intervallen fortsätta även om du gör pauser under ditt träningspass.</string>
+    <string name="intervalsIncludePauseSummary">Fortsätt intervallen medan träningspasset är pausat</string>
     <string name="manageAutoTimeoutSummary">Redigera intervallet för automatiskt stopp av träningspass</string>
     <string name="replaceOrMergeMessage">Ersätt eller slå samman databasen med säkerhetskopian\?</string>
     <string name="aboutPrivacyPolicy">Integritetspolicy</string>
@@ -363,15 +363,15 @@
     <string name="chooseMapHint">Vänligen välj en kartfil</string>
     <string name="workoutTypeEditNameError">Var god ange ett namn</string>
     <string name="workoutTypeEditIdErrorEmpty">Vänligen ange ett ID</string>
-    <string name="importMultipleMessageSelectFolder">Var god välj en mapp som innehåller alla de GPX-filer du vill importera.</string>
-    <string name="importWorkoutMultipleQuestion">Vill du importera en GPX-fil eller flera?</string>
+    <string name="importMultipleMessageSelectFolder">Välj en mapp med GPX-filerna du vill importera.</string>
+    <string name="importWorkoutMultipleQuestion">Vill du importera en eller flera GPX-filer?</string>
     <string name="actionImportMultiple">Importera flera</string>
     <string name="notimeout">Ingen tidsgräns</string>
     <string name="importMultipleGpxFiles">Importera flera GPX-filer</string>
     <string name="selectBluetoothDevice">Välj Bluetooth-enhet</string>
     <string name="intervalAutoStartDelayTraining">Fördröjning av automatisk start</string>
-    <string name="prefShowOnLockScreenTitle">Synligt på låsskärmen</string>
-    <string name="resumeWorkoutConfirmation">Återuppta detta träningspass? En paus från tidpunkten då träningspasset stoppades kommer att läggas till.</string>
+    <string name="prefShowOnLockScreenTitle">Visa på låsskärmen</string>
+    <string name="resumeWorkoutConfirmation">Återuppta det här träningspasset? Tiden sedan passet stoppades läggs till som en paus.</string>
     <string name="nothingSelected">Ingenting har valts</string>
     <string name="pref_announcements_pace_control_summary">Varna när du går under eller över en specificerad hastighet</string>
     <string name="workoutTypeEditMinDistance">Mätavstånd</string>
@@ -399,7 +399,7 @@
     <string name="preferenceCategoryVoiceFeedback">Röståterkoppling</string>
     <string name="recordingActivityPermissionMessage">FitoTrack behöver behörighet att mäta din fysiska aktivitet för att kunna spara träningspass inomhus.</string>
     <string name="recordingPermissionNotGrantedMessage">FitoTrack behöver tillgång till enhetens plats för att spåra din förflyttning under dina träningspass. FitoTrack samlar också in platsdata medan appen är i bakgrunden eller skärmen är avstängd, för att spela in dina träningspass. Platsdatan stannar alltid i din telefon så länge du inte ger ditt uttryckliga tillstånd att dela den.</string>
-    <string name="manageIntervalsSummary">Redigera de intervallset du kommer att kunna använda under träningspass med hjälp av röståterkoppling.</string>
+    <string name="manageIntervalsSummary">Redigera intervalluppsättningar som du kan använda under träningspasset med röstfeedback</string>
     <string name="importBackupMessage">Säkerhetskopiera din nuvarande data nu om du vill behålla den. Ska tidigare säkerhetskopia återställas nu\?</string>
     <plurals name="workoutJump">
         <item quantity="one">Hopp</item>
@@ -413,15 +413,15 @@
     <string name="pref_unit_system">Föredraget enhetssystem</string>
     <string name="manageIntervalSets">Hantera intervallset</string>
     <string name="createIntervalSet">Skapa nytt intervallset</string>
-    <string name="hintEditIntervalSet">Lägg till intervall som ska bli upplästa.</string>
-    <string name="hintManageIntervalSets">Lägg till ett intervallset så att det kan användas i dina träningspass.</string>
+    <string name="hintEditIntervalSet">Lägg till intervall som läses upp</string>
+    <string name="hintManageIntervalSets">Lägg till en intervalluppsättning för träningspassen</string>
     <string name="deleteIntervalSet">Ta bort intervallset</string>
     <string name="deleteIntervalSetMessage">Vill du ta bort intervallsetet\?</string>
     <string name="selectIntervalSet">Välj intervallset</string>
     <string name="intervalSetSelected">Intervallset valt</string>
     <string name="intervalSet">Intervallset</string>
     <string name="intervalSets">Intervallset</string>
-    <string name="setPreferencesMessage">Du kan ställa in ditt föredragna enhetssystem och din vikt i inställningarna.</string>
+    <string name="setPreferencesMessage">Du kan ange önskat enhetssystem och önskad vikt i inställningarna.</string>
     <plurals name="importedWorkouts">
         <item quantity="one">Importerade ett träningspass</item>
         <item quantity="other">Importerade %d träningspass</item>
@@ -500,11 +500,11 @@
     <string name="unitHeartRateSensorBattery">%</string>
     <string name="workoutTypePullUps">Armhävningar</string>
     <string name="rainbow_warrior">Regnbågskrigare</string>
-    <string name="zoomWithVolumeButtonsSummary">Volym upp och ned kontrollerar in- och utzoomning</string>
+    <string name="zoomWithVolumeButtonsSummary">Använd volymknapparna för att zooma in och ut</string>
     <string name="humanitarian_clean_map_but_sometimes_not_available">Humanitärt
 \nTöm karta, men inte alltid tillgänglig</string>
     <string name="bright_night">Ljus kväll</string>
-    <string name="massExportGpxSummary">Skapar en ZIP-fil som innehållet alla träningspass som GPX-dokument</string>
+    <string name="massExportGpxSummary">Skapa en ZIP-fil med alla träningspass som GPX-filer</string>
     <string name="massExportGpxTitle">Exportera alla träningspass som GPX</string>
     <string name="enterValidUrl">Ange en giltig HTTP-URL</string>
     <string name="httpUrl">URL</string>
@@ -514,7 +514,7 @@
     <string name="saveChangesQuestion">Spara ändringar?</string>
     <string name="workoutGPXExportTitle">Exportera träningspass som GPX</string>
     <string name="addWorkoutType">Lägg till träningsform</string>
-    <string name="autoStartDelaySeconds">Fördröjning i sekunder</string>
+    <string name="autoStartDelaySeconds">Sekunder</string>
     <string name="zoom_in">Zooma in</string>
     <string name="zoom_out">Zooma ut</string>
     <string name="debugPressureSensor">Felsök trycksensor</string>
@@ -523,11 +523,11 @@
     <string name="askForComment">Be om kommentar</string>
     <string name="recording_elapsed">Varaktighet</string>
     <string name="autoExportBackupTitle">Automatiska säkerhetskopior av appen</string>
-    <string name="autoExportBackupExplanation">Med det specificerade intervallet kommer en säkerhetskopia exporteras hit:</string>
-    <string name="debugSensorsSummary">Samla in sensordata som skrivs till loggfilen</string>
+    <string name="autoExportBackupExplanation">En säkerhetskopia sparas här med angivet intervall:</string>
+    <string name="debugSensorsSummary">Samla in och spara sensordata i programloggarna</string>
     <string name="autoExportWorkoutsSummary">Exportera nyss inspelade träningspass</string>
-    <string name="autoExportWorkoutExplanation">Efter att ett nytt träningspass har spelats in kommer en exporterad GPX-fil sparas här:</string>
-    <string name="askForCommentSummary">Be om att en kommentar lämnas när en inspelning stoppas</string>
+    <string name="autoExportWorkoutExplanation">En GPX-fil sparas här när ett nytt träningspass har spelats in:</string>
+    <string name="askForCommentSummary">Fråga efter en kommentar när inspelningen stoppas</string>
     <string name="language">Språk</string>
     <string name="restorePreparing">Förbereder</string>
     <string name="actionBack">Tillbaka</string>
@@ -543,7 +543,7 @@
     <string name="pref_use_system_colors">Dynamiska färger (Material You)</string>
     <string name="us_customary_unit_system">Traditionella amerikanska</string>
     <string name="exportTargetHttpPost">HTTP POST-förfrågan</string>
-    <string name="hintConfigureExportTargets">Lägg till vilka mål som filer ska exporteras till.</string>
+    <string name="hintConfigureExportTargets">Lägg till mål i filerna som ska exporteras till</string>
     <string name="deleteExportTargetConfirmation">Ta bort detta exportmål?</string>
     <string name="selectExportTarget">Välj exportmål</string>
     <string name="configureHttpPostRequest">Konfigurera HTTP POST-förfrågan</string>
@@ -554,4 +554,18 @@
     <string name="localNetworkPermissionTitle">Tillgång till lokalt nätverk</string>
     <string name="localNetworkPermissionDeniedMessage">Tillgång till det lokala nätverket nekades permanent. För att bevilja det, öppna appinställningarna.</string>
     <string name="openSettings">Öppna inställningar</string>
+    <string name="mondriaan">Mondriaan</string>
+    <string name="debugShareLogsSummary">Dela programloggar för att felsöka träningsinspelningen. Loggarna innehåller vanligtvis inga positionsdata.</string>
+    <string name="workoutDurationPrecisionToSeconds">Varaktighetens precision i sekunder</string>
+    <string name="recording_pair_sensor">Para ihop sensor</string>
+    <string name="recording_waiting_gps_start_anyway">Väntar på GPS-position – starta ändå?</string>
+    <string name="recording_gps_accurate">GPS · noggrann</string>
+    <string name="recording_gps_weak">%d satelliter · svag signal</string>
+    <string name="recording_gps_searching">%d satelliter · söker</string>
+    <string name="localNetworkPermissionMessage">Om den angivna webbadressen pekar på en lokal dator i nätverket behöver FitoTrack behörighet från Android för att komma åt den. Om webbadressen är offentligt tillgänglig på internet kan du bortse från detta.</string>
+    <plurals name="workoutRepetition">
+        <item quantity="one">Rep</item>
+        <item quantity="other">Repetitioner</item>
+    </plurals>
+    <string name="autoStartDelayMinutes">Minuter</string>
 </resources>
