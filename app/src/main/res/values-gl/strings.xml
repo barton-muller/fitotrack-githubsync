@@ -327,10 +327,12 @@
     <string name="ttsLongSecondCountdownAnnouncement"><xliff:g example="5 seconds" id="secs">%1$s</xliff:g> para o inicio</string>
     <plurals name="minutes">
         <item quantity="one"><xliff:g example="1" id="mins">%1$d</xliff:g> minuto</item>
+        <item quantity="many"><xliff:g example="5" id="mins">%1$d</xliff:g> minutos</item>
         <item quantity="other"><xliff:g example="5" id="mins">%1$d</xliff:g> minutos</item>
     </plurals>
     <plurals name="seconds">
         <item quantity="one"><xliff:g example="1" id="secs">%1$d</xliff:g> segundo</item>
+        <item quantity="many"><xliff:g example="12" id="secs">%1$d</xliff:g> segundos</item>
         <item quantity="other"><xliff:g example="12" id="secs">%1$d</xliff:g> segundos</item>
     </plurals>
     <string name="announcementCountdown">Accións de Inicio automático (contra atrás, estado, etc.)</string>
@@ -394,17 +396,20 @@
     <string name="pref_step_length">Lonx. da zancada</string>
     <plurals name="workoutPushUp">
         <item quantity="one">Flexión</item>
+        <item quantity="many">Flexións</item>
         <item quantity="other">Flexións</item>
     </plurals>
     <string name="workoutTypePushUps">Flexións</string>
     <plurals name="workoutJump">
         <item quantity="one">Salto</item>
+        <item quantity="many">Saltos</item>
         <item quantity="other">Saltos</item>
     </plurals>
     <string name="workoutTypeTrampolineJumping">Salto de trampolín</string>
     <string name="workoutTypeRopeSkipping">Saltar á corda</string>
     <plurals name="workoutStep">
         <item quantity="one">Paso</item>
+        <item quantity="many">Pasos</item>
         <item quantity="other">Pasos</item>
     </plurals>
     <string name="workoutTypeTreadmill">Cinta de correr</string>
@@ -424,6 +429,7 @@
     <string name="workoutRecordingTypeGps">Actividades GPS</string>
     <plurals name="importedWorkouts">
         <item quantity="one">Importada unha actividade</item>
+        <item quantity="many">Importadas %d actividades</item>
         <item quantity="other">Importadas %d actividades</item>
     </plurals>
     <string name="hidden">Agochado</string>
@@ -498,6 +504,7 @@
     <string name="debugShareLogsTitle">Compartir rexistro</string>
     <plurals name="satelliteCount">
         <item quantity="one">Un satélite</item>
+        <item quantity="many">%d satélites</item>
         <item quantity="other">%d satélites</item>
     </plurals>
     <string name="zoomWithVolumeButtonsSummary">Usa os botóns de volume para elixir o nivel de zoom</string>
@@ -523,6 +530,7 @@
     <string name="workoutTypePullUps">Dominadas</string>
     <plurals name="workoutPullUp">
         <item quantity="one">Dominada</item>
+        <item quantity="many">Dominadas</item>
         <item quantity="other">Dominadas</item>
     </plurals>
     <string name="workoutDurationPrecisionToSeconds">Precisión da duración en segundos</string>
@@ -565,7 +573,101 @@
     <string name="pref_use_system_colors">Cores dinámicas (Material You)</string>
     <plurals name="workoutRepetition">
         <item quantity="one">Rep</item>
+        <item quantity="many">Reps</item>
         <item quantity="other">Reps</item>
     </plurals>
     <string name="autoStartDelayMinutes">Minutos</string>
+    <string name="workoutCadence">Cadencia</string>
+    <string name="workoutAvgCadenceShort">Cadencia promedio</string>
+    <string name="workoutMaxCadence">Cadencia máx</string>
+    <string name="workoutTypeAuto">Auto</string>
+    <plurals name="workoutPedalStroke">
+        <item quantity="one">Pedalada</item>
+        <item quantity="many">Pedaladas</item>
+        <item quantity="other">Pedaladas</item>
+    </plurals>
+    <string name="stepTrackingChannelName">Contar pasos</string>
+    <string name="stepTrackingChannelDescription">Móstrase cando se activa a conta de pasos</string>
+    <string name="stepTrackingNotificationTitle">Conta de pasos acendida</string>
+    <string name="stepTrackingNotificationText">FitoTrack está contando os teus pasos</string>
+    <plurals name="stepTrackingNotificationSteps">
+        <item quantity="one">%d paso hoxe</item>
+        <item quantity="many">%d pasos hoxe</item>
+        <item quantity="other">%d pasos hoxe</item>
+    </plurals>
+    <string name="tabHome">Inicio</string>
+    <string name="tabWorkouts">Actividades</string>
+    <string name="tabSteps">Pasos</string>
+    <string name="stepSettings">Axustes para pasos</string>
+    <string name="tabSettings">Axustes</string>
+    <string name="homeStepsToday">Pasos · hoxe</string>
+    <string name="homeThisWeekSteps">Esta semana · pasos</string>
+    <string name="homeLast7DaysSteps">Últimos 7 días · pasos</string>
+    <string name="homeThisWeek">Actividades · esta semana</string>
+    <string name="homeLast7DaysWorkouts">Actividades · últimos 7 días</string>
+    <string name="homeLatestWorkout">Última actividade</string>
+    <string name="homeSeeAll">Ver todo</string>
+    <string name="homeActiveLabel">Activo</string>
+    <string name="homeDistanceLabel">Distancia</string>
+    <string name="stepTrackingTitle">Seguimento dos pasos</string>
+    <string name="stepTrackingRunning">Seguimento de pasos activo</string>
+    <string name="stepTrackingDescription">Activa o seguimento dos pasos para contar de xeito automático e en segundo plano os número de pasos diarios.</string>
+    <string name="stepTrackingNotSupported">A conta de pasos non é compatible con este dispositivo.</string>
+    <string name="stepTrackingStart">Iniciar</string>
+    <string name="stepTrackingStop">Deter</string>
+    <string name="autoStartRecordingTitle">Inicio automático de actividades</string>
+    <string name="autoStartRecordingDescription">Iniciar o rexistro automático dunha actividade cando se detecta un número elevado de pasos. Aumenta o consumo de batería.</string>
+    <string name="stepActivityThreshold">Limiar para inicio automático de actividades</string>
+    <string name="stepActivityThresholdLow">Baixo</string>
+    <string name="stepActivityThresholdMedium">Medio</string>
+    <string name="stepActivityThresholdHigh">Alto</string>
+    <string name="autoStartLocationPermissionExplanation">FitoTrack precisa acceso á localización para iniciar e gravar de xeito automático as actividades. Concede o permiso nos axustes da app.</string>
+    <string name="autoStartBackgroundLocationPermissionExplanation">FitoTrack precisa permiso para acceder á localización en segundo plano (Permitir continuamente) para iniciar e gravar automaticamente actividades cando a app non está aberta. Activa o permiso nos axustes de localización.</string>
+    <string name="stepTrackingPromptTitle">Contar os pasos</string>
+    <string name="stepTrackingPromptMessage">Rexistra automaticamente e en segundo plano o número de pasos que das.</string>
+    <string name="dismiss">Desbotar</string>
+    <string name="stepGoalProgress">/ %d pasos</string>
+    <string name="dailyStepGoal">Obxectivo diario de pasos</string>
+    <string name="todaySteps">Pasos hoxe</string>
+    <string name="stepStatistics">Estatísticas de pasos</string>
+    <string name="activeMinuteStatistics">Estatísticas de minutos activos</string>
+    <string name="stepProgressAvgPerDay">Promedio / día</string>
+    <string name="stepProgressTotal">Total</string>
+    <string name="today">Hoxe</string>
+    <string name="yesterday">Onte</string>
+    <string name="weekNumberLabel">Semana %d</string>
+    <string name="selectYear">Elixe o ano</string>
+    <string name="permissionRequiredTitle">Require permiso</string>
+    <string name="stepPermissionExplanation">FitoTrack precisa o permiso de recoñecemento de actividades para contar os teus pasos. Concédeo nos axustes da app.</string>
+    <string name="mapTheme">Estilo do mapa</string>
+    <string name="currentPace">Ritmo actual</string>
+    <string name="preferencesProfileTitle">Perfil</string>
+    <string name="preferencesProfileSummary">Medidas persoais</string>
+    <string name="bluetoothDevices">Dispositivos bluetooth</string>
+    <string name="lastUsedBluetoothDevice">Último dispositivo Bluetooth utilizado</string>
+    <string name="connectedBluetoothDevice">Dispositivo Bluetooth conectado</string>
+    <string name="pairedBluetoothDevices">Dispositivos Bluetooth emparellados</string>
+    <string name="otherBluetoothDevices">Outros dispositivos Bluetooth</string>
+    <string name="showUnnamedBluetoothDevices">Mostrar dispositivos Bluetooth sen nome?</string>
+    <string name="bluetoothStrengthStrong">Sinal de Bluetooth forte</string>
+    <string name="bluetoothStrengthModerate">Sinal de Bluetooth moderada</string>
+    <string name="bluetoothStrengthWeak">Sinal de Bluetooth feble</string>
+    <string name="bluetoothStrengthNone">Sen sinal Bluetooth</string>
+    <string name="bluetoothNoSignal">Sen sinal</string>
+    <string name="bluetoothAutoconnect">Vaise conectar co dispositivo cando estea dispoñible</string>
+    <string name="bluetoothErrorTooManyScans">O escaneo Bluetooth iniciouse demasiadas veces. Agarda 30 segundos e volve intentalo.</string>
+    <string name="bluetoothErrorHardwareExhausted">Esgotáronse os recursos Bluetooth. Agarda 30 segundos e volve intentalo.</string>
+    <string name="bluetoothErrorUnsupported">Este dispositivo non é compatible con Bluetooth.</string>
+    <string name="bluetoothErrorOther">Non se pode escanear con Bluetooth. Intenta reiniciar o servizo Bluetooth.</string>
+    <string name="bluetoothErrorNoPermission">FitoTrack precisa permiso para buscar dispositivos Bluetooth próximos.</string>
+    <string name="bluetoothErrorDisabled">O Bluetooth está apagado. Actívao e volve intentalo.</string>
+    <string name="workoutCapabilityTitle">Seguimento</string>
+    <string name="workoutCapabilityTimeOnly">Só tempo</string>
+    <string name="workoutCapabilityGps">Seguimento GPS</string>
+    <string name="workoutCapabilitySteps">Conta de pasos</string>
+    <string name="workoutCapabilityJumps">Conta de saltos</string>
+    <string name="workoutCapabilityPushUps">Conta de flexións</string>
+    <string name="workoutCapabilityPullUps">Conta de pull-ups</string>
+    <string name="offlineMapRequiresOfflineStyle">Pon o mapa en modo sen conexión para configurar o mapa neste modo</string>
+    <string name="bearerTokenOptional">Bearer token (optativo)</string>
 </resources>
